@@ -236,7 +236,9 @@ function step(d){if(!queue.length)return;if(d<0&&au.currentTime>3){au.currentTim
 function toggle(){if(!cur()){const l=flowList();if(l.length)start(l.map(t=>t.id),0);return}au.paused?play():au.pause()}
 function stateUI(){const p=!au.paused;document.querySelectorAll('.pp').forEach(s=>s.innerHTML=p?PAUSE:PLAY);$('dPlay').classList.toggle('down',p);$('vuL').classList.toggle('off',!p);$('vuR').classList.toggle('off',!p);
   $('hst').innerHTML=cur()?`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">${p?PLAY:PAUSE}</svg>`:'';if(p)loop()}
-au.addEventListener('play',stateUI);au.addEventListener('pause',stateUI);
+let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!au.paused)wake(true)});
+au.addEventListener('play',()=>{stateUI();wake(true)});au.addEventListener('pause',()=>{stateUI();wake(false)});
 au.addEventListener('ended',()=>{if(repeat===2){au.currentTime=0;play();return}step(1)});
 let drag=false;
 function timeUI(){const d=au.duration||0,c=au.currentTime,f=d?c/d:0;const u=document.querySelector('.prog u');if(u)u.style.width=f*100+'%';const a=$('pc');if(a){a.textContent=fmt(c);$('pr').textContent='-'+fmt(d-c)}
