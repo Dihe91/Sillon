@@ -1,6 +1,6 @@
 {
-  "name": "Hedify",
-  "short_name": "Hedify",
+  "name": "Musichi",
+  "short_name": "Musichi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

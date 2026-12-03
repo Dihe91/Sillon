@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07060a" id="tcol">
-<title>Hedify</title>
+<title>Musichi</title>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hedify">
+<meta name="apple-mobile-web-app-title" content="Musichi">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -53,7 +53,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <div id="aura"><div class="pulse"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="grain"></div></div>
 <main id="app">
   <header class="hd">
-    <div class="logo">Hedify<span>.</span></div>
+    <div class="logo">Musichi<span>.</span></div>
     <div class="r">
       <button class="gl" id="bImp" aria-label="Importer de la musique"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="gl" id="bLib" aria-label="Bibliothèque"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="2.6"/><path d="M20.6 16V9"/></svg></button>
@@ -164,7 +164,7 @@ body.empty #app{visibility:hidden}
 @media(min-width:640px){#hello{justify-content:center;align-items:flex-start;padding-left:8vw}.big{padding:0 34px}}
 </style>
 <section id="hello" hidden>
-  <h2>Hedify<span>.</span></h2>
+  <h2>Musichi<span>.</span></h2>
   <p><b>Ta musique, sur ton téléphone.</b> Sans internet, sans pub, sans abonnement. Chaque morceau colore l'écran à sa façon.</p>
   <button class="big" id="bHello"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter ma musique</button>
   <small>MP3, M4A, WAV… depuis l'app Fichiers. Tout reste sur ton téléphone.</small>
@@ -390,7 +390,7 @@ $('lst').addEventListener('click',e=>{const mo=e.target.closest('[data-mo]');if(
 let pendingAdd=null;
 function opt(h){$('optBox').innerHTML=h;sheet('opt',true)}
 function trackOpts(t){if(!t)return;const inPl=tab.startsWith('p:')?tab.slice(2):null;
-  opt(`<h3>${esc(t.title)}</h3><button class="oi" data-o="fav" data-id="${esc(t.id)}">${IC.heart} ${t.fav?'Retirer des favoris':'Ajouter aux favoris'}</button><button class="oi" data-o="nx" data-id="${esc(t.id)}">${IC.next} Lire ensuite</button>${pls.map(p=>`<button class="oi" data-o="add" data-id="${esc(t.id)}" data-p="${esc(p.id)}">${IC.list} Ajouter à « ${esc(p.name)} »</button>`).join('')}<button class="oi" data-o="np" data-id="${esc(t.id)}">${IC.plus} Nouvelle playlist avec ce titre</button>${inPl?`<button class="oi" data-o="rm" data-id="${esc(t.id)}" data-p="${esc(inPl)}">${IC.minus} Retirer de cette playlist</button>`:''}<button class="oi red" data-o="del" data-id="${esc(t.id)}">${IC.trash} Supprimer de Hedify</button>`)}
+  opt(`<h3>${esc(t.title)}</h3><button class="oi" data-o="fav" data-id="${esc(t.id)}">${IC.heart} ${t.fav?'Retirer des favoris':'Ajouter aux favoris'}</button><button class="oi" data-o="nx" data-id="${esc(t.id)}">${IC.next} Lire ensuite</button>${pls.map(p=>`<button class="oi" data-o="add" data-id="${esc(t.id)}" data-p="${esc(p.id)}">${IC.list} Ajouter à « ${esc(p.name)} »</button>`).join('')}<button class="oi" data-o="np" data-id="${esc(t.id)}">${IC.plus} Nouvelle playlist avec ce titre</button>${inPl?`<button class="oi" data-o="rm" data-id="${esc(t.id)}" data-p="${esc(inPl)}">${IC.minus} Retirer de cette playlist</button>`:''}<button class="oi red" data-o="del" data-id="${esc(t.id)}">${IC.trash} Supprimer de Musichi</button>`)}
 function plOpts(pid){const p=pls.find(x=>x.id===pid);if(!p)return;opt(`<h3>${esc(p.name)}</h3><div class="newpl"><input id="rnN" value="${esc(p.name)}" aria-label="Nouveau nom"><button class="okb" data-o="ren" data-p="${esc(pid)}">Renommer</button></div><button class="oi red" data-o="dpl" data-p="${esc(pid)}">${IC.trash} Supprimer la playlist</button>`)}
 $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o]');if(!b)return;const{o,id,p}=b.dataset,t=tracks.find(x=>x.id===id);
   if(o==='fav'){await setFav(t,!t.fav);toast(t.fav?'Ajouté aux favoris':'Retiré des favoris');sheet('opt',false)}
