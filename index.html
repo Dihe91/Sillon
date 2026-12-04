@@ -165,9 +165,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   .tt h1{font-size:clamp(22px,3.2vw,40px)}
   .ctl{justify-content:space-between}
   .pb{width:66px;height:66px}
-  .peek{left:auto;right:0;transform:none;width:calc(100% - 18px)}
+  .peek{position:fixed;left:0;right:0;bottom:0;width:auto;transform:none;z-index:4;flex-direction:row;justify-content:center;flex-wrap:wrap;column-gap:18px;padding:8px max(24px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  .peek .pg{flex-basis:100%;max-width:40px;margin:0 calc(50% - 20px) 2px}
   .peek:active{transform:translateY(-4px)}
-  .peek small{display:none}
+  #stage{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
+  #now{padding-bottom:calc(env(safe-area-inset-bottom) + 80px)!important}
 }
 .cv{flex:none;width:var(--cw);aspect-ratio:1;scroll-snap-align:center;margin-inline:calc(var(--cw)*-.1);position:relative;transform-style:preserve-3d;transition:transform .12s linear;display:block}
 .cv .f{position:absolute;inset:0;border-radius:14px;background:#888 center/cover;box-shadow:0 20px 40px -14px rgba(0,0,0,.8);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10%;text-align:left;-webkit-box-reflect:below 4px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
