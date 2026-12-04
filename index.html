@@ -311,7 +311,7 @@ const envAt=x=>{if(!env)return 0;const i=Math.floor(x/STEP);return i>=0&&i<env.l
 
 // ---------- lecture ----------
 const cur=()=>tracks.find(t=>t.id===queue[qi]);
-function start(ids,i,go=true){if(!ids.length)return;queue=[...ids];if(shuffle){const f=queue.splice(i,1)[0];queue.sort(()=>Math.random()-.5);queue.unshift(f);i=0}qi=Math.max(0,i);load(go)}
+function start(ids,i,go=true){if(!ids.length)return;i=Math.max(0,Math.min(i,ids.length-1));queue=ids.slice(i).concat(ids.slice(0,i));if(shuffle){const f=queue.shift();queue.sort(()=>Math.random()-.5);queue.unshift(f)}qi=0;load(go)}
 function load(go,dir=0){const t=cur();if(!t)return;if(curUrl)URL.revokeObjectURL(curUrl);curUrl=URL.createObjectURL(t.blob);au.src=curUrl;env=t.env||null;peaks=null;
   if(go)au.play().catch(()=>{});renderNow(dir);paint();renderLib();markFlow();LS.set('last',{q:queue,i:qi});
   if(!t.env)setTimeout(()=>analyze(t),700);
@@ -322,8 +322,15 @@ let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!au.paused)wake(true)});
 function playUI(){const p=!au.paused;$('bPlay').classList.toggle('on',p);$('bPlay').setAttribute('aria-label',p?'Pause':'Lecture');$('lst').classList.toggle('paused',!p);if(p){loop();wake(true)}else wake(false)}
 au.addEventListener('play',playUI);au.addEventListener('pause',playUI);
-au.addEventListener('ended',()=>{if(repeat===2){au.currentTime=0;au.play();return}step(1)});
-au.addEventListener('timeupdate',()=>{$('tc').textContent=fmt(au.currentTime);$('td').textContent='-'+fmt((au.duration||0)-au.currentTime);if(au.paused)drawWave()});
+let endedFor=null;
+function onEnd(){const id=queue[qi];if(endedFor===id)return;endedFor=id;if(repeat===2){au.currentTime=0;endedFor=null;au.play().catch(()=>{});return}step(1)}
+au.addEventListener('ended',onEnd);
+au.addEventListener('playing',()=>{if(au.currentTime<1)endedFor=null});
+// certains MP3 annoncent une durée plus longue que le son réel : on passe au suivant à la vraie fin
+let lastT=-1,stuck=0;
+setInterval(()=>{if(au.paused||!cur()||!au.duration){stuck=0;return}if(Math.abs(au.currentTime-lastT)<.05){stuck++;const real=env?env.length*STEP:au.duration;if(stuck>=3&&au.currentTime>=Math.min(au.duration,real)-4)onEnd()}else stuck=0;lastT=au.currentTime},1000);
+au.addEventListener('error',()=>{if(cur())setTimeout(()=>step(1),400)});
+au.addEventListener('timeupdate',()=>{if(env&&au.duration-env.length*STEP>2&&au.currentTime>=env.length*STEP+.4)onEnd();$('tc').textContent=fmt(au.currentTime);$('td').textContent='-'+fmt((au.duration||0)-au.currentTime);if(au.paused)drawWave()});
 au.addEventListener('loadedmetadata',()=>{peaks=null;drawWave()});
 function setShuf(v){shuffle=v;LS.set('shuf',v);$('bShuf').setAttribute('aria-pressed',v);if(v&&queue.length){const c=queue[qi];queue=[c,...queue.filter(x=>x!==c).sort(()=>Math.random()-.5)];qi=0}}
 function setRep(v){repeat=v;LS.set('rep',v);$('bRep').setAttribute('aria-pressed',v>0);$('rep1').textContent=v===2?'1':'';$('bRep').setAttribute('aria-label',['Répéter : non','Répéter : tout','Répéter : ce morceau'][v])}
