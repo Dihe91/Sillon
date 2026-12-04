@@ -271,7 +271,7 @@ const fmt=t=>!isFinite(t)||t<0?'0:00':Math.floor(t/60)+':'+String(Math.floor(t%6
 const LS={get(k,d){try{const v=localStorage.getItem('sillon.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sillon.'+k,JSON.stringify(v))}catch(e){}}};
 const A=$('au'),B=$('au2'),wide=matchMedia('(min-width:640px)');let au=A;const other=()=>au===A?B:A;
 const L=(ev,fn)=>[A,B].forEach(el=>el.addEventListener(ev,e=>{if(e.target===au)fn(e)}));
-let tracks=[],pls=[],queue=[],qi=-1,shuffle=LS.get('shuf',false),repeat=LS.get('rep',0),urls={},curUrl=null,db=null;
+let tracks=[],pls=[],queue=[],qi=-1,shuffle=LS.get('shuf',false),repeat=LS.get('rep2',1),urls={},curUrl=null,db=null;
 const IC={heart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-8.9-8.6C1.7 8.2 3.6 5 7 5c2 0 3.4 1 5 2.8C13.6 6 15 5 17 5c3.4 0 5.3 3.2 3.9 6.4C19 15.7 12 20 12 20z"/></svg>',next:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h8M4 18h8M17 14l4 3-4 3z"/></svg>',plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',minus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>',trash:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',pen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',dots:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
 
 // ---------- stockage ----------
@@ -358,7 +358,7 @@ L('error',()=>{if(cur())setTimeout(()=>step(1),400)});
 L('timeupdate',()=>{mixCheck();if(env&&au.duration-env.length*STEP>2&&au.currentTime>=env.length*STEP+.4)onEnd();$('tc').textContent=fmt(au.currentTime);$('td').textContent='-'+fmt((au.duration||0)-au.currentTime);if(au.paused)drawWave()});
 L('loadedmetadata',()=>{peaks=null;drawWave()});
 function setShuf(v){shuffle=v;LS.set('shuf',v);$('bShuf').setAttribute('aria-pressed',v);if(v&&queue.length){const c=queue[qi];queue=[c,...queue.filter(x=>x!==c).sort(()=>Math.random()-.5)];qi=0}}
-function setRep(v){repeat=v;LS.set('rep',v);$('bRep').setAttribute('aria-pressed',v>0);$('rep1').textContent=v===2?'1':'';$('bRep').setAttribute('aria-label',['Répéter : non','Répéter : tout','Répéter : ce morceau'][v])}
+function setRep(v){repeat=v;LS.set('rep2',v);$('bRep').setAttribute('aria-pressed',v>0);$('rep1').textContent=v===2?'1':'';$('bRep').setAttribute('aria-label',['Répéter : non','Répéter : tout','Répéter : ce morceau'][v])}
 $('bPlay').onclick=toggle;$('bPrev').onclick=()=>step(-1);$('bNext').onclick=()=>step(1);
 $('bShuf').onclick=()=>{setShuf(!shuffle);toast(shuffle?'Lecture aléatoire':'Aléatoire désactivé')};
 $('bRep').onclick=()=>{setRep((repeat+1)%3);toast(['Répétition désactivée','Répéter la liste','Répéter ce morceau'][repeat])};
