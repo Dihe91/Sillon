@@ -21,7 +21,7 @@
    LAYOUT: <640px card / title / waveform / controls; >=640px covers top half, stage bottom half */
 :root{color-scheme:dark;--bg:#07060a;--ink:#f6f3f8;--mute:rgba(246,243,248,.58);--c1:#5b3df5;--c2:#ff4f8b;--c3:#13c2c2;--ac:#ff7aa8;--lv:0;--d:"Unbounded",-apple-system,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg)}
+html,body{margin:0;height:100%;min-height:100lvh;background:var(--bg)}
 body{color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;display:grid;place-items:center}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
@@ -31,7 +31,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 <body>
 
 <style>
-#aura{position:fixed;inset:0;overflow:hidden;z-index:0;background:var(--bg)}
+#aura{position:fixed;left:0;right:0;top:0;height:max(100%,100lvh);overflow:hidden;z-index:0;background:var(--bg)}
 #aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.78;transition:background 1.4s ease;will-change:transform}
 #aura .b1{width:90vmax;height:90vmax;left:-35vmax;top:-40vmax;background:var(--c1);animation:dr1 26s ease-in-out infinite alternate}
 #aura .b2{width:75vmax;height:75vmax;right:-35vmax;top:10vmax;background:var(--c2);animation:dr2 31s ease-in-out infinite alternate}
@@ -42,27 +42,26 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 @keyframes dr1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
 @keyframes dr2{to{transform:translate(-20vmax,12vmax) scale(.9)}}
 @keyframes dr3{to{transform:translate(16vmax,-14vmax) scale(1.2)}}
-#app{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#app{position:fixed;left:0;right:0;top:0;height:100%;min-height:100lvh;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;position:relative;z-index:3}
 .logo{font:800 20px/1 var(--d);letter-spacing:-.02em}
 .logo span{color:var(--ac);transition:color 1.2s}
 .gl{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 20px -8px rgba(0,0,0,.5);transition:transform .15s,background .2s}
 .gl:active{transform:scale(.9)}
-.hd .r{display:flex;gap:10px}
+.dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:22px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dk{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;font-size:12px;font-weight:600;color:var(--ink);transition:background .15s,transform .15s}
+.dk:active{transform:scale(.94);background:rgba(255,255,255,.1)}
+.dk.add{background:var(--ink);color:#0b0a0f}
 </style>
 <div id="aura"><div class="pulse"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="grain"></div></div>
 <main id="app">
   <header class="hd">
     <div class="logo">Musichi<span>.</span></div>
-    <div class="r">
-      <button class="gl" id="bImp" aria-label="Importer de la musique"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button class="gl" id="bLib" aria-label="Bibliothèque"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="2.6"/><path d="M20.6 16V9"/></svg></button>
-    </div>
-  </header>
+</header>
 
 <style>
 #stage{position:relative;display:grid;place-items:center;min-height:0}
-.cardWrap{position:relative;width:min(100%,calc(100dvh - 360px),460px);aspect-ratio:1;perspective:1000px}
+.cardWrap{position:relative;width:min(100%,calc(100dvh - 440px),460px);aspect-ratio:1;perspective:1000px}
 .card{position:absolute;inset:0;border-radius:26px;background:#222 center/cover;box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);touch-action:none;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;will-change:transform;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:9%}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none}
 .card.drag{transition:none}
@@ -82,7 +81,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   </section>
 
 <style>
-#now{position:relative;display:flex;flex-direction:column;gap:14px;padding-top:16px}
+#now{position:relative;display:flex;flex-direction:column;gap:12px;padding-top:14px}
 .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
 .mini{display:none}
 .tt h1{margin:0;font:700 clamp(22px,6.4vw,30px)/1.08 var(--d);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -119,6 +118,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
       <button class="sk" id="bNext" aria-label="Suivant"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5.5H18v13h-2.2zM4.5 5.6v12.8a.8.8 0 0 0 1.2.7l9.3-6.4a.8.8 0 0 0 0-1.4L5.7 4.9a.8.8 0 0 0-1.2.7z"/></svg></button>
       <button class="sm" id="bRep" aria-pressed="false" aria-label="Répéter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><small id="rep1"></small></button>
     </div>
+    <nav class="dock" aria-label="Navigation">
+      <button class="dk" id="bLib"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="2.6"/><path d="M20.6 16V9"/></svg>Bibliothèque</button>
+      <button class="dk" id="bFavs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20s-7-4.3-8.9-8.6C1.7 8.2 3.6 5 7 5c2 0 3.4 1 5 2.8C13.6 6 15 5 17 5c3.4 0 5.3 3.2 3.9 6.4C19 15.7 12 20 12 20z"/></svg>Favoris</button>
+      <button class="dk add" id="bImp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </nav>
   </section>
 </main>
 
@@ -140,6 +144,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
   .fav{grid-column:3;grid-row:1;align-self:end}
   #now>div:nth-of-type(2){grid-column:2/4;grid-row:2}
   .ctl{grid-column:2/4;grid-row:3;justify-content:flex-start;gap:12px}
+  .dock{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(100% - 8px,520px)}
+  #now{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + 92px)!important}
+  .mini{grid-row:1/4!important}
+  .mini{grid-row:1/4!important}
   .pb{width:72px;height:72px}
 }
 .cv{flex:none;width:var(--cw);aspect-ratio:1;scroll-snap-align:center;margin-inline:calc(var(--cw)*-.1);position:relative;transform-style:preserve-3d;transition:transform .12s linear;display:block}
@@ -365,7 +373,7 @@ $('flow').addEventListener('click',e=>{const c=e.target.closest('.cv');if(!c||fd
 let tab=LS.get('tab','all'),openPl=null;
 function sheet(id,on){const s=$(id);s.classList.toggle('open',on);s.setAttribute('aria-hidden',!on);if(on&&id==='lib')renderLib()}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('[data-close]'))sheet(s.id,false)}));
-$('bLib').onclick=()=>sheet('lib',true);$('bImp').onclick=pickFiles;$('bHello').onclick=pickFiles;
+$('bLib').onclick=()=>sheet('lib',true);$('bFavs').onclick=()=>{tab='fav';sheet('lib',true)};$('bImp').onclick=pickFiles;$('bHello').onclick=pickFiles;
 {let y0=null;document.querySelectorAll('.sheet .pn').forEach(p=>{const g=p.querySelector('.grab');g.addEventListener('pointerdown',e=>{y0=e.clientY;g.setPointerCapture(e.pointerId)});g.addEventListener('pointerup',e=>{if(y0!==null&&e.clientY-y0>40)sheet(p.parentNode.id,false);y0=null})})}
 $('q').addEventListener('input',renderLib);
 function listFor(){const q=$('q').value.trim().toLowerCase();let l;
